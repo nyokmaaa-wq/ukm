@@ -1,0 +1,1361 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio | Developer</title>
+
+<style>
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --border: #253149;
+    --primary: #9685ff;
+    --text: #ffffff;
+    --muted: #a6b0c0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 100px 8%;
+    scroll-margin-top: 75px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title span {
+    color: var(--primary);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.section-title h2 b {
+    color: var(--primary);
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ================= NAVBAR ================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(8,13,24,0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    color: #c2c9d6;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: white;
+}
+
+/* ================= HOME ================= */
+
+#home {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+    radial-gradient(circle at 80% 40%,
+    rgba(150,133,255,0.12), transparent 35%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content .welcome {
+    color: var(--primary);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-content h1 span {
+    color: var(--primary);
+}
+
+.hero-content h3 {
+    font-size: 21px;
+    color: #c0c8d8;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(150,133,255,0.2);
+}
+
+.hero-image {
+    width: 310px;
+    height: 380px;
+    flex-shrink: 0;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 40px rgba(150,133,255,0.15);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= ABOUT ================= */
+
+#about {
+    background: #0b1220;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-image {
+    height: 330px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-text h3 {
+    color: var(--primary);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.about-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail-item {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.detail-item small {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.detail-item p {
+    color: white;
+    margin: 0;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(150,133,255,0.1);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ================= EDUCATION ================= */
+
+#education {
+    background: #0b1220;
+}
+
+.education-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.education-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    padding: 28px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.education-card:hover {
+    transform: translateX(7px);
+    border-color: var(--primary);
+}
+
+.education-card span {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.education-card h3 {
+    margin: 12px 0;
+}
+
+.education-card h4 {
+    color: #c1b7ff;
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ================= PROJECTS ================= */
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(150,133,255,0.13);
+}
+
+.project-image {
+    height: 220px;
+    overflow: hidden;
+    background: #1b2639;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.project-card:hover img {
+    transform: scale(1.08);
+}
+
+.project-info {
+    padding: 23px;
+}
+
+.project-info span {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.project-info h3 {
+    margin: 12px 0;
+    font-size: 19px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.tech-tags span {
+    background: #202b43;
+    color: #c6bcff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+/* ================= CERTIFICATES ================= */
+
+#certificates {
+    background: #0b1220;
+}
+
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.certificate-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(150,133,255,0.12);
+}
+
+.certificate-card img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    padding: 12px;
+    background: #ffffff;
+}
+
+.certificate-info {
+    padding: 20px;
+}
+
+.certificate-info h3 {
+    margin-bottom: 8px;
+}
+
+.certificate-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ================= LIGHTBOX ================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-container {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.contact-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.contact-card p,
+.contact-card a {
+    color: var(--muted);
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.contact-card a:hover {
+    color: var(--primary);
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--primary);
+}
+
+/* ================= ANIMATION ================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav ul a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 80px 5%;
+    }
+
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #0b1220;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav ul a {
+        font-size: 14px;
+    }
+
+    #home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    .hero-image {
+        width: 230px;
+        height: 280px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        height: 270px;
+    }
+
+    .project-container,
+    .certificate-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+    <div class="logo">My<span>Portfolio.</span></div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home">
+
+    <div class="hero-content reveal">
+
+        <span class="welcome">WELCOME TO MY PORTFOLIO</span>
+
+        <h1>Hello, I'm <span>Rohmatul Mazidah</span></h1>
+
+        <h3>Student | Programmer | Digital Enthusiast</h3>
+
+        <p>
+            Saya adalah seorang mahasiswa yang memiliki
+            ketertarikan pada dunia teknologi, pemrograman,
+            dan desain digital. Saya senang mempelajari hal
+            baru serta mengembangkan ide menjadi sebuah karya
+            yang bermanfaat.
+        </p>
+
+    </div>
+
+    <div class="hero-image reveal">
+        <img src="images/foto.jpeg" alt="Foto Profil">
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <div class="section-title reveal">
+        <span>GET TO KNOW ME</span>
+        <h2>About <b>Me</b></h2>
+        <p>Mengenal lebih dekat tentang diri saya.</p>
+    </div>
+
+    <div class="about-content reveal">
+
+        <div class="about-image">
+            <img src="images/mirror.jpeg" alt="About Me">
+        </div>
+
+        <div class="about-text">
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                Saya adalah seorang mahasiswa yang tertarik
+                dalam bidang teknologi informasi, khususnya
+                pemrograman, pengembangan website, Internet
+                of Things (IoT), dan desain digital.
+            </p>
+
+            <p>
+                Saya memiliki semangat untuk terus belajar,
+                mencoba hal baru, dan mengembangkan kemampuan
+                melalui berbagai proyek kreatif dan teknologi.
+            </p>
+
+            <p>
+                Saya percaya bahwa setiap proses pembelajaran
+                merupakan kesempatan untuk berkembang dan
+                menghasilkan sesuatu yang lebih baik.
+            </p>
+
+            <div class="about-details">
+
+                <div class="detail-item">
+                    <small>Name</small>
+                    <p>Your Name</p>
+                </div>
+
+                <div class="detail-item">
+                    <small>Profession</small>
+                    <p>Student</p>
+                </div>
+
+                <div class="detail-item">
+                    <small>Interest</small>
+                    <p>Programming & Design</p>
+                </div>
+
+                <div class="detail-item">
+                    <small>Focus</small>
+                    <p>Technology & IT</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills">
+
+    <div class="section-title reveal">
+        <span>MY EXPERTISE</span>
+        <h2>Technical <b>Skills</b></h2>
+        <p>Teknologi dan tools yang saya pelajari.</p>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Web Structure</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Web Styling</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Web Interaction</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">💻</div>
+            <h3>C++</h3>
+            <p>Programming</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Programming</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">🖥️</div>
+            <h3>Qt Creator</h3>
+            <p>Desktop Application</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">🔌</div>
+            <h3>Arduino IDE</h3>
+            <p>IoT Development</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <div class="skill-icon">✨</div>
+            <h3>Canva</h3>
+            <p>Digital Design</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= EDUCATION ================= -->
+
+<section id="education">
+
+    <div class="section-title reveal">
+        <span>MY BACKGROUND</span>
+        <h2>Education <b>Journey</b></h2>
+        <p>Riwayat pendidikan dan perjalanan belajar saya.</p>
+    </div>
+
+    <div class="education-container">
+
+        <div class="education-card reveal">
+            <span>Current Education</span>
+            <h3>Nama Universitas / Kampus</h3>
+            <h4>Program Studi / Jurusan</h4>
+            <p>
+                Mempelajari teknologi informasi, pemrograman,
+                pengembangan aplikasi, sistem komputer,
+                dan berbagai keterampilan digital.
+            </p>
+        </div>
+
+        <div class="education-card reveal">
+            <span>Previous Education</span>
+            <h3>Nama Sekolah</h3>
+            <h4>Jurusan / Program Pendidikan</h4>
+            <p>
+                Mengembangkan pengetahuan, keterampilan,
+                dan pengalaman selama masa pendidikan.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects">
+
+    <div class="section-title reveal">
+        <span>MY WORK</span>
+        <h2>Featured <b>Projects</b></h2>
+        <p>Beberapa proyek yang pernah saya kerjakan.</p>
+    </div>
+
+    <div class="project-container">
+
+        <div class="project-card reveal">
+
+            <div class="project-image">
+                <img src="images/arduino.jpeg" alt="Portfolio Website">
+            </div>
+
+            <div class="project-info">
+                <span>WEB DEVELOPMENT</span>
+                <h3>Personal Portfolio Website</h3>
+
+                <p>
+                    Website portofolio pribadi yang dirancang
+                    untuk menampilkan profil, keterampilan,
+                    proyek, dan pengalaman.
+                </p>
+
+                <div class="tech-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="project-card reveal">
+
+            <div class="project-image">
+                <img src="images/robotic.jpeg" alt="IoT Monitoring">
+            </div>
+
+            <div class="project-info">
+                <span>IOT DEVELOPMENT</span>
+                <h3>Temperature Monitoring</h3>
+
+                <p>
+                    Sistem monitoring suhu dan kelembapan
+                    menggunakan Wemos D1 Mini dan sensor DHT.
+                </p>
+
+                <div class="tech-tags">
+                    <span>Arduino</span>
+                    <span>ESP8266</span>
+                    <span>DHT11</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="project-card reveal">
+
+            <div class="project-image">
+                <img src="images/project3.png" alt="Desktop Application">
+            </div>
+
+            <div class="project-info">
+                <span>DESKTOP APPLICATION</span>
+                <h3>Sensor Control Application</h3>
+
+                <p>
+                    Aplikasi desktop untuk menampilkan data
+                    sensor dan melakukan komunikasi serial
+                    dengan perangkat mikrokontroler.
+                </p>
+
+                <div class="tech-tags">
+                    <span>C++</span>
+                    <span>Qt Creator</span>
+                    <span>Serial</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="project-card reveal">
+
+            <div class="project-image">
+                <img src="images/project4.png" alt="Graphic Design">
+            </div>
+
+            <div class="project-info">
+                <span>DIGITAL DESIGN</span>
+                <h3>Creative Digital Design</h3>
+
+                <p>
+                    Pembuatan desain digital kreatif
+                    untuk kebutuhan visual dan media digital.
+                </p>
+
+                <div class="tech-tags">
+                    <span>Canva</span>
+                    <span>Design</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- ================= CERTIFICATES ================= -->
+
+<section id="certificates">
+
+    <div class="section-title reveal">
+        <span>MY ACHIEVEMENTS</span>
+        <h2>My <b>Certificates</b></h2>
+        <p>
+            Dokumentasi penghargaan, organisasi,
+            kepemimpinan, pelatihan, dan kompetensi saya.
+        </p>
+    </div>
+
+    <div class="certificate-container">
+
+        <!-- 1. PRESTASI -->
+        <div class="certificate-card reveal">
+            <img src="images/piagam.giat.prestasi.jpeg"
+                 alt="Piagam Giat Prestasi"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Achievement Award</h3>
+                <p>Piagam Giat Prestasi</p>
+            </div>
+        </div>
+
+        <!-- 2. JAMBORE -->
+        <div class="certificate-card reveal">
+            <img src="images/piagam.jambore.jpeg"
+                 alt="Piagam Jambore"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Jamboree Certificate</h3>
+                <p>Piagam Kegiatan Jambore</p>
+            </div>
+        </div>
+
+          <!-- 3. RAMU -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.ramu.jpeg"
+                 alt="Sertifikat Ramu"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Scout Skill Certificate</h3>
+                <p>Sertifikat Kegiatan Ramu</p>
+            </div>
+        </div>
+
+        <!-- 4. RAKIT -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.rakit.jpeg"
+                 alt="Sertifikat Rakit"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Scout Skill Certificate</h3>
+                <p>Sertifikat Kegiatan Rakit</p>
+            </div>
+        </div>
+        
+        <!-- 5. ORGANISASI OSIM -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.osim.jpeg"
+                 alt="Sertifikat OSIM"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Student Organization</h3>
+                <p>Sertifikat Organisasi OSIM</p>
+            </div>
+        </div>
+
+        
+        <!-- 6. MAKESTA -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.makesta.jpeg"
+                 alt="Sertifikat MAKESTA"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Organizational Leadership Training</h3>
+                <p>Pelatihan Masa Kesetiaan Anggota (MAKESTA)</p>
+            </div>
+        </div>
+
+          <!-- 7. PESERTA LDKS -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.peserta.ldks.jpeg"
+                 alt="Sertifikat Peserta LDKS"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Leadership Training Participant</h3>
+                <p>Peserta Latihan Dasar Kepemimpinan Siswa (LDKS)</p>
+            </div>
+        </div>
+
+          <!-- 8. PANITIA LDKS -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.panitia.ldks.jpeg"
+                 alt="Sertifikat Panitia LDKS"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Committee Certificate</h3>
+                <p>Panitia Latihan Dasar Kepemimpinan Siswa (LDKS)</p>
+            </div>
+        </div>
+
+         <!-- 9. PKL -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.pkl.jpeg"
+                 alt="Sertifikat PKL"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Internship Certificate</h3>
+                <p>Sertifikat Praktik Kerja Lapangan (PKL)</p>
+            </div>
+        </div>
+
+         <!-- 10. UKK -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.ukk.jpeg"
+                 alt="Sertifikat UKK"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Competency Examination</h3>
+                <p>Sertifikat Uji Kompetensi Keahlian (UKK)</p>
+            </div>
+        </div>
+
+         <!-- 11. MICROSOFT WORD -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.word.jpeg"
+                 alt="Sertifikat Microsoft Word"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Microsoft Word Skills</h3>
+                <p>Sertifikat Kompetensi Microsoft Word</p>
+            </div>
+        </div>
+
+        <!-- 12. PENGHARGAAN LULUSAN TERBAIK KE 3 -->
+        <div class="certificate-card reveal">
+            <img src="images/piagam.penghargaan.jpeg"
+                 alt="Piagam Penghargaan"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Certificate of Appreciation</h3>
+                <p>Piagam Penghargaan</p>
+            </div>
+        </div>
+
+        <!-- 13. ORGANISASI OSJUR -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.osjur.jpg"
+                 alt="Sertifikat OSJUR"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Department Organization</h3>
+                <p>Sertifikat Organisasi OSJUR</p>
+            </div>
+        </div>
+
+        <!-- 14. ORGANISASI OSPROD -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.osprod.jpeg"
+                 alt="Sertifikat OSPROD"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Study Program Organization</h3>
+                <p>Sertifikat Organisasi OSPROD</p>
+            </div>
+        </div>
+
+        <!-- 15. LKMM -->
+        <div class="certificate-card reveal">
+            <img src="images/sertif.lkmm.jpeg"
+                 alt="Sertifikat LKMM"
+                 onclick="showImage(this.src)">
+
+            <div class="certificate-info">
+                <h3>Leadership Training</h3>
+                <p>Latihan Keterampilan Manajemen Mahasiswa (LKMM)</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+    <div class="section-title reveal">
+        <span>LET'S CONNECT</span>
+        <h2>Contact <b>Me</b></h2>
+        <p>
+            Tertarik untuk berkolaborasi?
+            Mari terhubung dengan saya.
+        </p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-card reveal">
+            <h3>📧 Email</h3>
+            <p>
+                <a href="mailto:emailkamu@gmail.com">
+                    emailkamu@gmail.com
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card reveal">
+            <h3>💻 GitHub</h3>
+            <p>
+                <a href="https://github.com/username"
+                   target="_blank">
+                    github.com/username
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card reveal">
+            <h3>🔗 LinkedIn</h3>
+            <p>
+                <a href="https://linkedin.com/in/username"
+                   target="_blank">
+                    My LinkedIn Profile
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card reveal">
+            <h3>📱 Instagram</h3>
+            <p>
+                <a href="https://instagram.com/username"
+                   target="_blank">
+                    @username
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+
+    <span class="close">&times;</span>
+
+    <img id="lightboxImage" src="" alt="Preview Certificate">
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <p>
+        © 2026 <span>My Portfolio</span>.
+        Designed with passion.
+    </p>
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// NAVBAR MOBILE
+
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+}
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navMenu").classList.remove("show");
+    });
+});
+
+
+// CERTIFICATE LIGHTBOX
+
+function showImage(src) {
+    document.getElementById("lightboxImage").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+
+// CLOSE LIGHTBOX WITH ESCAPE
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImage();
+    }
+});
+
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+
+    });
+
+}, {
+    threshold: 0.1
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
